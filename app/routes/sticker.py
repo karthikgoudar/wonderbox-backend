@@ -12,7 +12,7 @@ SSE event sequence
   event: progress     data: {"step": "<named_step>"}      (repeated)
   event: text         data: {"text": "...", "language": "en"}
   event: image_ready  data: {"image_url": "https://..."}
-  event: done         data: {"sticker_id": "...", "intent": "sticker" | "story", "language": "en"}
+  event: done         data: {"sticker_id": "...", "intent": "sticker" | "story" | "rhyme", "language": "en", "play_language": "kn"}
   event: error        data: {"message": "..."}
 """
 
@@ -106,6 +106,7 @@ async def submit_sticker(
                 "text": job.get("text"),
                 "language": job.get("language"),
                 "intent": job.get("intent", "sticker"),
+                "play_language": job.get("play_language"),
                 "image_url": job.get("image_url"),
                 "print_url": job.get("print_url"),
                 "print_png_url": job.get("print_png_url"),
@@ -207,6 +208,7 @@ async def stream_sticker(job_id: str):
                     "done",
                     {
                         "intent": current.get("intent", "sticker"),
+                        "play_language": current.get("play_language"),
                         "language": current.get("language"),
                         "sticker_id": current.get("sticker_id"),
                         "image_url": current.get("image_url"),
